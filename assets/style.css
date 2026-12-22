@@ -174,18 +174,20 @@ font-size:15px;font-weight:600;line-height:1;cursor:pointer;list-style:none;-web
 /* scroll-linked reveal: app.js writes each below-the-fold block's progress (0 = below the viewport, 1 = fully in) into a constructed
    stylesheet on every animation frame while scrolling, so opacity and the small upward glide follow the scroll position continuously */
 .reveal{opacity:var(--p,1);transform:translateY(calc((1 - var(--p,1)) * 18px))}
-@media(max-width:820px){.bento{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
-@media(max-width:480px){.duo{gap:10px}.hero{padding:26px 20px 22px}.name{font-size:26px}.summary{font-size:16px}.tile{min-height:136px;padding:16px 16px 14px}.tile .v{font-size:36px}.tile .l{font-size:15px}
+@media screen and (max-width:820px){.bento{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media screen and (max-width:480px){.duo{gap:10px}.hero{padding:26px 20px 22px}.name{font-size:26px}.summary{font-size:16px}.tile{min-height:136px;padding:16px 16px 14px}.tile .v{font-size:36px}.tile .l{font-size:15px}
 .rh{padding:16px 16px 16px 22px}.ri ul{padding:0 10px 12px 14px}.ri li{font-size:15px}.talks li{grid-template-columns:48px 1fr;padding:13px 16px}.pub,.card,.awards li{padding-left:16px;padding-right:16px}.grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:0s!important;transition-delay:0s!important}.reveal{opacity:1!important;transform:none!important}}
 /* print: a classic resume (light, no interactive chrome, every role expanded) */
 @media print{
 :root{--bg:#fff;--group:#fff;--fg:#000;--mute:#3a3a3c;--line:#d1d1d6;--accent:#2236b8;--imm:#a3154c;--sc:#6a31ad;--flow:#00646a;--vivo:#953f00;--bio:#16622a}
 @page{size:letter;margin:.5in}
-html,body{background:#fff;color:#000}
-body{padding:0;font-size:9pt;line-height:1.2;min-height:0}
+/* one print layout everywhere: Safari/iOS evaluates width media queries and lays print out against the browser window, so a phone would otherwise
+   print its narrow ~390px layout (3 pages). Pin the printed page to the Letter content width (8.5in - 2 x 0.5in) and lay it out at that width on every device */
+html,body{background:#fff;color:#000;width:7.5in!important;max-width:none!important;min-width:0!important;margin:0!important;-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}
+body{padding:0!important;font-size:9pt;line-height:1.2;min-height:0}
 .print-hide{display:none!important}
-.wrap{width:auto;animation:none}
+.wrap{width:7.5in!important;max-width:none!important;animation:none}
 h1,.filters,.actions,.ghost,.rh svg,.more svg,.tile .s svg,.hero::before,.role::before,.xp h3::before{display:none!important}
 *{transition:none!important;animation:none!important}
 .reveal{opacity:1!important;transform:none!important}
