@@ -7,9 +7,10 @@
   const d = document, main = d.getElementById('main'), reduce = matchMedia('(prefers-reduced-motion: reduce)');
   d.getElementById('print').addEventListener('click', () => window.print());
 
+  let onLayout = () => {};
   const roles = [...d.querySelectorAll('.role')], all = d.getElementById('all');
   const isOpen = r => r.classList.contains('open');
-  const set = (r, open) => { r.classList.toggle('open', open); r.querySelector('.rh').setAttribute('aria-expanded', String(open)); };
+  const set = (r, open) => { r.classList.toggle('open', open); r.querySelector('.rh').setAttribute('aria-expanded', String(open)); onLayout(); };
   const sync = () => { const every = roles.every(isOpen); all.textContent = every ? 'Collapse all' : 'Expand all'; all.setAttribute('aria-expanded', String(every)); };
   roles.forEach(r => r.querySelector('.rh').addEventListener('click', () => { set(r, !isOpen(r)); sync(); }));
   all.addEventListener('click', () => { const every = roles.every(isOpen); roles.forEach(r => set(r, !every)); sync(); });
@@ -25,6 +26,7 @@
     if (k) { roles.forEach(r => { if (r.querySelector('.hit')) set(r, true); }); sync(); }
     const label = k ? pills.find(p => p.dataset.k === k).textContent : '';
     status.textContent = k ? label + ': ' + n + ' highlights' : '';
+    onLayout();
   };
   pills.forEach(p => p.addEventListener('click', () => apply(cur === p.dataset.k ? '' : p.dataset.k)));
   d.addEventListener('keydown', e => { if (e.key === 'Escape' && cur) apply(''); });
@@ -51,15 +53,33 @@
         }
         pending = pending.filter(b => b.p < 1);
         write();
-        if (!pending.length) { removeEventListener('scroll', schedule); removeEventListener('resize', schedule); }
+        if (!pending.length) teardown();
       };
       const schedule = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+      const ro = 'ResizeObserver' in window ? new ResizeObserver(schedule) : null;
+      const teardown = () => {
+        removeEventListener('scroll', schedule);
+        removeEventListener('resize', schedule);
+        d.removeEventListener('click', schedule);
+        d.removeEventListener('toggle', schedule, true);
+        main.removeEventListener('transitionend', schedule);
+        main.removeEventListener('transitioncancel', schedule);
+        ro && ro.disconnect();
+        onLayout = () => {};
+      };
+      onLayout = schedule;
       blocks.forEach(b => b.el.setAttribute('data-rv', String(b.i)));
       update();
-      addEventListener('scroll', schedule, { passive: true });
-      addEventListener('resize', schedule, { passive: true });
-      d.addEventListener('click', schedule);   // expanding a role or the posters moves the blocks below it
-      const showAll = () => { pending = []; sheet.replaceSync(''); written = ''; removeEventListener('scroll', schedule); removeEventListener('resize', schedule); };
+      if (pending.length) {
+        addEventListener('scroll', schedule, { passive: true });
+        addEventListener('resize', schedule, { passive: true });
+        d.addEventListener('click', schedule);
+        d.addEventListener('toggle', schedule, true);   // <details> toggle does not bubble
+        main.addEventListener('transitionend', schedule);
+        main.addEventListener('transitioncancel', schedule);
+        ro && ro.observe(main);   // tracks height changes continuously during 420ms role collapse/expand transitions
+      }
+      const showAll = () => { pending = []; sheet.replaceSync(''); written = ''; teardown(); };
       reduce.addEventListener('change', () => { if (reduce.matches) showAll(); });
       addEventListener('beforeprint', showAll);
     }
