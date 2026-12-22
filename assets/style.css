@@ -154,7 +154,11 @@ font-size:15px;font-weight:600;line-height:1;cursor:pointer;list-style:none;-web
 .ay{flex:none;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;text-align:right}
 .two{display:grid;grid-template-columns:3fr 2fr;gap:12px}
 .card{padding:18px 20px}
-.school{font-size:17px;font-weight:700}
+/* education hierarchy: bold degree title, muted regular university · location, honor as a subtle accent pill, muted dates */
+#education .dg{font-size:16.5px;font-weight:700;color:var(--fg)}
+#education .school{font-size:14.5px;font-weight:400;color:var(--mute);line-height:1.4;margin-bottom:2px}
+#education .dm{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:4px;font-size:13.5px}
+#education .hon{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:1.3;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--group))}
 .degs li{margin-top:12px}
 .dg{font-size:16px;font-weight:600;line-height:1.35}
 .dm{font-size:14px;color:var(--mute);line-height:1.4}
@@ -230,7 +234,8 @@ h2,.sec>h2{font-size:11.5pt;margin-bottom:3.2pt;padding-bottom:1.4pt;border-bott
 .an,.ao{display:inline;font-size:8.6pt}.ao::before{content:" · "}.ay{font-size:8.4pt}
 .two{grid-template-columns:3fr 2fr;gap:14pt}
 .card{padding:0}
-.school{font-size:9pt;display:inline}.card>.dm::before{content:" · "}.card>.dm{display:inline}.degs li{margin-top:1.5pt}.dg,.dm{font-size:8.6pt}.degs .dg{display:inline}.degs .dm{display:inline}.degs .dm::before{content:" · "}
+.school{font-size:9pt;display:inline}.degs li{margin-top:1.5pt}.dg,.dm{font-size:8.6pt}.degs .dg{display:inline}.degs .dm{display:inline}.degs .dm::before{content:" · "}
+#education .school{font-size:8.6pt;font-weight:400;color:var(--mute);margin:0}#education .dg{font-size:8.7pt;font-weight:700}#education .dm{margin:0}#education .degs .dm::before{content:none}#education .degs .dg::after{content:" · "}#education .hon{display:inline;padding:0;border-radius:0;background:none;color:var(--fg);font-style:italic;font-weight:600;font-size:8.6pt}#education .hon+.dd::before{content:" · "}
 .talks .tp{display:inline}.talks li>div>.tt,.talks li>div>.tv{display:none}
 #affiliations .card{display:block;width:auto;white-space:normal;text-align:left}
 .xl{color:inherit;font-weight:inherit;text-decoration:none;padding:0;margin:0}
