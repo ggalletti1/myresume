@@ -185,7 +185,7 @@ font-size:15px;font-weight:600;line-height:1;cursor:pointer;list-style:none;-web
 /* one print layout everywhere: Safari/iOS evaluates width media queries and lays print out against the browser window, so a phone would otherwise
    print its narrow ~390px layout (3 pages). Pin the printed page to the Letter content width (8.5in - 2 x 0.5in) and lay it out at that width on every device */
 html,body{background:#fff;color:#000;width:7.5in!important;max-width:none!important;min-width:0!important;margin:0!important;-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}
-body{padding:0!important;font-size:9pt;line-height:1.2;min-height:0}
+body{padding:0!important;font-size:9pt;line-height:1.14;min-height:0}
 .print-hide{display:none!important}
 .wrap{width:7.5in!important;max-width:none!important;animation:none}
 h1,.filters,.actions,.ghost,.rh svg,.more svg,.tile .s svg,.hero::before,.role::before,.xp h3::before{display:none!important}
@@ -194,18 +194,18 @@ h1,.filters,.actions,.ghost,.rh svg,.more svg,.tile .s svg,.hero::before,.role::
 .f{opacity:1!important;background:none!important;box-shadow:none!important;border-color:transparent!important}
 .hero{padding:0;border-radius:0;background:none;overflow:visible}
 .name{font-size:18pt}
-.badges{margin:2.7pt 0 4.5pt;gap:4pt}
+.badges{margin:1.5pt 0 3pt;gap:4pt}
 .badges li{padding:0;border:0;background:none;font-size:9pt;font-weight:600}
 .badges li+li::before{content:"· ";color:var(--mute)}
-.summary{max-width:none;font-size:8.8pt;line-height:1.22}
-.printonly{display:block;margin-top:3.6pt;font-size:8.6pt;color:var(--mute)}
+.summary{max-width:none;font-size:8.8pt;line-height:1.16}
+.printonly{display:block;margin-top:2.5pt;font-size:8.6pt;color:var(--mute)}
 .bento{display:none!important}
 .tile{min-height:0;padding:3pt 6pt;border-radius:6pt;background:none;border:1px solid var(--line);break-inside:avoid}
 .tile .v{font-size:12pt}.tile .l{margin-top:2pt;font-size:8.6pt}.tile .s{display:none}
-.sec{margin-top:5pt}
-h2,.sec>h2{font-size:11.5pt;margin-bottom:3.2pt;padding-bottom:1.4pt;border-bottom:1px solid var(--line);break-after:avoid}
+.sec{margin-top:3pt}
+h2,.sec>h2{font-size:11.5pt;margin-bottom:2.2pt;padding-bottom:1pt;border-bottom:1px solid var(--line);break-after:avoid;page-break-after:avoid}
 .sh{margin-bottom:3.2pt}
-.role{background:none;border-radius:0;margin:0 0 2.7pt;overflow:visible}
+.role{background:none;border-radius:0;margin:0 0 1pt;overflow:visible}
 .rh{break-after:avoid}
 .rh{padding:0;display:block}
 .rh>span{display:inline}
@@ -216,11 +216,12 @@ h2,.sec>h2{font-size:11.5pt;margin-bottom:3.2pt;padding-bottom:1.4pt;border-bott
 .rb{display:block}
 .ri{visibility:visible!important;overflow:visible}
 .ri ul{padding:1pt 0 0}
-.ri li{padding:0 0 0 10pt;font-size:8.6pt;line-height:1.16;border-radius:0;break-inside:avoid}
-.ri li::before{left:2pt;top:6pt;width:3.5pt;height:3.5pt;background:#000!important}
-.grid{grid-template-columns:1fr 1fr;gap:2.5pt 14pt}
+.ri li{padding:0 0 0 10pt;font-size:8.6pt;line-height:1.06;border-radius:0;break-inside:avoid}
+.ri li::before{content:"•";left:1.5pt;top:0;width:auto;height:auto;border-radius:0;background:none!important;color:#000;font-size:8.6pt;line-height:1.06}
+.grid{grid-template-columns:1fr 1fr;gap:1.2pt 14pt}
 .xp{padding:0;border:0!important;border-radius:0}
-.xp h3{font-size:9.2pt}.xp p{margin-top:0;font-size:8.8pt;line-height:1.24}
+.xp h3{font-size:9.2pt}.xp p{margin-top:0;font-size:8.8pt;line-height:1.14}
+#publications{break-before:page;page-break-before:always;margin-top:0}
 .pubs,.talks,.awards,.card{border-radius:0;background:none}
 .pub{padding:0 0 1.6pt;break-inside:avoid}
 .pub+.pub,.talks li+li,.awards li+li{box-shadow:none}
@@ -237,7 +238,7 @@ h2,.sec>h2{font-size:11.5pt;margin-bottom:3.2pt;padding-bottom:1.4pt;border-bott
 .two{grid-template-columns:3fr 2fr;gap:14pt}
 .card{padding:0}
 .school{font-size:9pt;display:inline}.degs li{margin-top:1.5pt}.dg,.dm{font-size:8.6pt}.degs .dg{display:inline}.degs .dm{display:inline}.degs .dm::before{content:" · "}
-#education .school{font-size:8.6pt;font-weight:400;color:var(--mute);margin:0}#education .dg{font-size:8.7pt;font-weight:700}#education .dm{margin:0}#education .degs .dm::before{content:none}#education .degs .dg::after{content:" · "}#education .hon{display:inline;padding:0;border-radius:0;background:none;color:var(--fg);font-style:italic;font-weight:600;font-size:8.6pt}#education .hon+.dd::before{content:" · "}
+#education .school{font-size:8.6pt;font-weight:400;color:var(--mute);margin:0}#education .dg{font-size:8.7pt;font-weight:700}#education .dm{display:block;margin:0;font-size:8.6pt;line-height:1.2;color:var(--fg)}#education .dd{font-size:8.6pt}#education .degs .dm::before{content:none}#education .degs .dg::after{content:" · "}#education .hon{display:inline;padding:0;border-radius:0;background:none;color:var(--fg);font-style:italic;font-weight:600;font-size:8.6pt}#education .hon+.dd::before{content:" · "}
 .talks .tp{display:inline}.talks li>div>.tt,.talks li>div>.tv{display:none}
 #affiliations .card{display:block;width:auto;white-space:normal;text-align:left}
 .xl{color:inherit;font-weight:inherit;text-decoration:none;padding:0;margin:0}
