@@ -24,11 +24,12 @@ h2{font:700 24px/1.15 -apple-system,BlinkMacSystemFont,"SF Pro Display","Helveti
 :focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 svg{width:14px;height:14px;flex:none}
 /* hero */
-.hero{position:relative;overflow:hidden;background:var(--group);border-radius:24px;padding:30px 28px 26px}
-.hero::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#2f6bff,#5b3fe0 35%,var(--imm) 65%,var(--vivo))}
+.hero{background:var(--group);border-radius:24px;padding:30px 28px 26px}
 .name{font-size:30px;letter-spacing:-.025em}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
-.badges li{font-size:14px;font-weight:600;line-height:1;padding:7px 11px;border-radius:999px;background:var(--bg);color:var(--fg);border:1px solid var(--line)}
+/* hero metadata: plain inline text separated by a middot, no pill chips */
+.badges{display:flex;flex-wrap:wrap;gap:0 7px;margin:8px 0 16px}
+.badges li{font-size:14.5px;font-weight:500;line-height:1.35;color:var(--mute-hi)}
+.badges li+li::before{content:"·";margin-right:7px;color:var(--mute)}
 .summary{max-width:760px;color:var(--fg);font-size:17px;line-height:1.55}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .btn svg.li{width:17px;height:17px;color:#0a66c2}
@@ -41,23 +42,21 @@ font-family:inherit;font-size:15px;font-weight:600;line-height:1;text-decoration
 .printonly{display:none}
 /* bento */
 .bento{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
-.tile{--tc:var(--accent);position:relative;display:flex;flex-direction:column;min-height:150px;padding:20px 20px 18px;border-radius:22px;text-decoration:none;overflow:hidden;
-background:radial-gradient(120% 90% at 100% 0,color-mix(in srgb,var(--tc) 16%,transparent),transparent 62%),color-mix(in srgb,var(--tc) 6%,var(--group));
-border:1px solid color-mix(in srgb,var(--tc) 18%,transparent);transition:transform .28s var(--ease),box-shadow .28s ease}
-.t-accent{--tc:var(--accent)}.t-imm{--tc:var(--imm)}.t-sc{--tc:var(--sc)}.t-flow{--tc:var(--flow)}.t-vivo{--tc:var(--vivo)}.t-bio{--tc:var(--bio)}
-.tile .v{font:700 44px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;letter-spacing:-.03em;color:var(--tc)}
+.tile{position:relative;display:flex;flex-direction:column;min-height:150px;padding:20px 20px 18px;border-radius:22px;text-decoration:none;overflow:hidden;
+background:var(--group);border:1px solid var(--line);transition:transform .28s var(--ease),box-shadow .28s ease}
+.tile .v{font:700 44px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;letter-spacing:-.03em;color:var(--fg)}
 .tile .l{margin-top:10px;font-size:16px;font-weight:600;line-height:1.25}
 .tile .s{display:flex;align-items:center;gap:4px;margin-top:auto;padding-top:10px;font-size:13px;line-height:1.35;color:var(--mute);overflow-wrap:anywhere}
-a.tile .s{color:var(--tc);font-weight:600}
+a.tile .s{color:var(--accent);font-weight:600}
 /* inline links to the patents, the clinical trial and the CRUSTY platform (comfortable touch targets without shifting lines) */
 .xl{color:var(--accent);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;padding:4px 2px;margin:-4px -2px;border-radius:4px;-webkit-tap-highlight-color:transparent}
-.tile .s .xl{color:var(--tc);padding:8px 3px;margin:-8px -3px}
+.tile .s .xl{color:var(--accent);padding:8px 3px;margin:-8px -3px}
 @media(hover:hover){.xl:hover{text-decoration-thickness:2px}}
 .duo{display:flex;align-items:flex-start;gap:14px}
 .duo>span{display:flex;flex-direction:column;min-width:0}
-.duo i{flex:none;width:1px;align-self:stretch;margin:4px 0;background:color-mix(in srgb,var(--tc) 30%,transparent)}
+.duo i{flex:none;width:1px;align-self:stretch;margin:4px 0;background:var(--line)}
 .duo .l{margin-top:10px}
-@media(hover:hover){.tile:hover{transform:translateY(-4px);box-shadow:var(--shadow)}}
+@media(hover:hover){a.tile:hover{transform:translateY(-2px);box-shadow:var(--shadow)}}
 a.tile:active{transform:scale(.98)}
 /* filters */
 .filters{position:sticky;top:0;z-index:20;margin:28px calc(-1 * max(16px,env(safe-area-inset-left))) 0;padding:10px max(16px,env(safe-area-inset-left));
@@ -83,14 +82,9 @@ main.filtering .f:not(.hit){opacity:.32}
 .sh{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .ghost{flex:none;border:0;background:none;color:var(--accent);font-family:inherit;font-size:15px;font-weight:600;line-height:1;padding:8px 2px;cursor:pointer}
 /* experience */
-.role{--bar:var(--accent);position:relative;background:var(--group);border-radius:20px;margin-bottom:12px;overflow:hidden}
-.role::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--bar)}
-.role[data-inst=ucsd]{--bar:linear-gradient(#2f6bff,#00a3e0)}
-.role[data-inst=humanitas]{--bar:linear-gradient(#00b89f,#00747a)}
-.role[data-inst=mdanderson]{--bar:linear-gradient(#ff5a5f,#c2185b)}
-.role[data-inst=sanraffaele]{--bar:linear-gradient(#a36bff,#5b3fe0)}
+.role{position:relative;background:var(--group);border-radius:20px;margin-bottom:12px;overflow:hidden}
 .role h3{font:inherit}
-.rh{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:16px;width:100%;padding:18px 20px 18px 26px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rh{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:16px;width:100%;padding:18px 20px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .rh>span{grid-column:1}
 .rt{font-size:19px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
 .ro{margin-top:3px;font-size:15px;line-height:1.35}
@@ -101,7 +95,7 @@ main.filtering .f:not(.hit){opacity:.32}
 .role.open .rb{grid-template-rows:1fr}
 .ri{min-height:0;overflow:hidden}
 .role:not(.open) .ri{visibility:hidden;transition:visibility 0s .42s}
-.ri ul{padding:0 16px 16px 20px}
+.ri ul{padding:0 16px 16px 14px}
 .ri li{position:relative;padding:8px 10px 8px 26px;border-radius:12px;font-size:16px;line-height:1.5}
 .ri li::before{content:"";position:absolute;left:11px;top:17px;width:6px;height:6px;border-radius:50%;background:var(--mute);transition:background-color .35s ease}
 .ri li.hit{background:color-mix(in srgb,var(--dc) 10%,transparent);box-shadow:inset 3px 0 0 var(--dc)}
@@ -138,8 +132,11 @@ font-size:15px;font-weight:600;line-height:1;cursor:pointer;list-style:none;-web
 .posters[open] summary svg{transform:rotate(90deg)}
 .posters .sc{display:none}.posters[open] .sc{display:inline}.posters[open] .so{display:none}
 .posters .talks{margin-top:12px;animation:in .35s ease backwards}
-.kind{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:1.3;color:var(--mute);background:var(--bg);border:1px solid var(--line)}
-.kind.award{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:transparent}
+/* talk and poster kinds: plain muted text after a middot; only awards (Best Presentation / Best Poster Award) are standout pills */
+.kind{font-size:13px;font-weight:600;color:var(--mute-hi)}
+.kind::before{content:" · ";font-weight:400;color:var(--mute)}
+.kind.award{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:1.3;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.kind.award::before{content:none}
 .tv strong{color:var(--fg);font-weight:600}
 /* presentations, awards, education */
 .talks li{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:14px 20px}
@@ -176,7 +173,7 @@ font-size:15px;font-weight:600;line-height:1;cursor:pointer;list-style:none;-web
 .reveal{opacity:var(--p,1);transform:translateY(calc((1 - var(--p,1)) * 18px))}
 @media screen and (max-width:820px){.bento{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
 @media screen and (max-width:480px){.duo{gap:10px}.hero{padding:26px 20px 22px}.name{font-size:26px}.summary{font-size:16px}.tile{min-height:136px;padding:16px 16px 14px}.tile .v{font-size:36px}.tile .l{font-size:15px}
-.rh{padding:16px 16px 16px 22px}.ri ul{padding:0 10px 12px 14px}.ri li{font-size:15px}.talks li{grid-template-columns:48px 1fr;padding:13px 16px}.pub,.card,.awards li{padding-left:16px;padding-right:16px}.grid{grid-template-columns:1fr}}
+.rh{padding:16px}.ri ul{padding:0 10px 12px 8px}.ri li{font-size:15px}.talks li{grid-template-columns:48px 1fr;padding:13px 16px}.pub,.card,.awards li{padding-left:16px;padding-right:16px}.grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:0s!important;transition-delay:0s!important}.reveal{opacity:1!important;transform:none!important}}
 /* print: a classic resume (light, no interactive chrome, every role expanded) */
 @media print{
@@ -188,15 +185,15 @@ html,body{background:#fff;color:#000;width:7.5in!important;max-width:none!import
 body{padding:0!important;font-size:9pt;line-height:1.14;min-height:0}
 .print-hide{display:none!important}
 .wrap{width:7.5in!important;max-width:none!important;animation:none}
-h1,.filters,.actions,.ghost,.rh svg,.more svg,.tile .s svg,.hero::before,.role::before,.xp h3::before{display:none!important}
+h1,.filters,.actions,.ghost,.rh svg,.more svg,.tile .s svg,.xp h3::before{display:none!important}
 *{transition:none!important;animation:none!important}
 .reveal{opacity:1!important;transform:none!important}
 .f{opacity:1!important;background:none!important;box-shadow:none!important;border-color:transparent!important}
 .hero{padding:0;border-radius:0;background:none;overflow:visible}
 .name{font-size:18pt}
-.badges{margin:1.5pt 0 3pt;gap:4pt}
-.badges li{padding:0;border:0;background:none;font-size:9pt;font-weight:600}
-.badges li+li::before{content:"· ";color:var(--mute)}
+.badges{margin:1.5pt 0 3pt;gap:0 4pt}
+.badges li{padding:0;border:0;background:none;font-size:9pt;font-weight:600;line-height:1;color:#000}
+.badges li+li::before{content:"·";margin-right:4pt;color:var(--mute)}
 .summary{max-width:none;font-size:8.8pt;line-height:1.16}
 .printonly{display:block;margin-top:2.5pt;font-size:8.6pt;color:var(--mute)}
 .bento{display:none!important}
