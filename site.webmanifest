@@ -2,7 +2,7 @@
   "id": "/myresume/",
   "name": "MyResume",
   "short_name": "MyResume",
-  "description": "Experience, skills, and awards.",
+  "description": "Experience and skills.",
   "start_url": "/myresume/",
   "scope": "/myresume/",
   "display": "standalone",
